@@ -1,0 +1,855 @@
+{
+  "tasks": [
+    {
+      "id": "T001",
+      "title": "Set up core application structure and routing",
+      "description": "Create the foundational application architecture with routing between main views. This establishes the navigation framework that users will use to move between task lists, creation forms, and settings. Sets up the basic shell that all other features will be built upon.",
+      "featureId": "F001",
+      "featureName": "Task Creation and Management",
+      "featureContext": "Foundational structure needed before any task management can begin",
+      "subComponent": "Application Shell",
+      "componentType": "ui",
+      "dependencies": [],
+      "blockedBy": [],
+      "unblocks": [
+        "T002",
+        "T003",
+        "T004"
+      ],
+      "estimatedEffort": "medium",
+      "complexity": "low",
+      "riskFlags": [],
+      "acceptanceCriteria": [
+        "User can navigate between main application views",
+        "Application loads with proper routing configuration",
+        "Basic layout structure is responsive across device sizes"
+      ],
+      "edgeCasesToHandle": [
+        "Invalid route URLs redirect to main task list",
+        "Browser back/forward navigation works correctly"
+      ],
+      "cycle": 1,
+      "cycleName": "Foundation",
+      "order": 1
+    },
+    {
+      "id": "T002",
+      "title": "Create task data model and local storage system",
+      "description": "Define the core task data structure and implement local browser storage for persistence. This data layer will store task information including title, description, creation date, and other metadata. Provides the foundation for all task CRUD operations and ensures data survives browser sessions.",
+      "featureId": "F006",
+      "featureName": "Data Persistence and Sync",
+      "featureContext": "Essential data layer that enables task information to persist",
+      "subComponent": "Data Layer",
+      "componentType": "data",
+      "dependencies": [],
+      "blockedBy": [],
+      "unblocks": [
+        "T003",
+        "T005",
+        "T007"
+      ],
+      "estimatedEffort": "medium",
+      "complexity": "medium",
+      "riskFlags": [
+        "Browser storage limits",
+        "Data migration complexity"
+      ],
+      "acceptanceCriteria": [
+        "Task data persists between browser sessions",
+        "Data model supports all required task fields",
+        "Local storage handles data retrieval and updates reliably"
+      ],
+      "edgeCasesToHandle": [
+        "Browser storage quota exceeded",
+        "Corrupted local storage data recovery",
+        "Multiple browser tab synchronization"
+      ],
+      "cycle": 1,
+      "cycleName": "Foundation",
+      "order": 2
+    },
+    {
+      "id": "T003",
+      "title": "Build task creation form with validation",
+      "description": "Create an intuitive form interface for adding new tasks with title and optional description fields. Include proper form validation to ensure data quality and provide clear feedback to users. This is the primary entry point for users to capture their work items in the system.",
+      "featureId": "F001",
+      "featureName": "Task Creation and Management",
+      "featureContext": "Core functionality that allows users to capture their tasks",
+      "subComponent": "Task Creation Form",
+      "componentType": "ui",
+      "dependencies": [
+        "T001",
+        "T002"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T005",
+        "T008"
+      ],
+      "estimatedEffort": "small",
+      "complexity": "low",
+      "riskFlags": [],
+      "acceptanceCriteria": [
+        "User can create tasks with title and optional description",
+        "Form validates required fields before submission",
+        "New tasks appear immediately in the task list",
+        "Form clears after successful task creation"
+      ],
+      "edgeCasesToHandle": [
+        "Empty title submission blocked with clear error message",
+        "Very long titles or descriptions handled gracefully",
+        "Form submission during network issues"
+      ],
+      "cycle": 1,
+      "cycleName": "Foundation",
+      "order": 3
+    },
+    {
+      "id": "T004",
+      "title": "Implement basic task list display",
+      "description": "Create the main task list view that displays all user tasks in a clean, scannable format. This is the primary interface users will interact with daily to see their tasks. Must be responsive and handle empty states gracefully to provide a good first-time user experience.",
+      "featureId": "F001",
+      "featureName": "Task Creation and Management",
+      "featureContext": "Primary interface where users view and interact with their tasks",
+      "subComponent": "Task List View",
+      "componentType": "ui",
+      "dependencies": [
+        "T001",
+        "T002"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T005",
+        "T006",
+        "T007"
+      ],
+      "estimatedEffort": "small",
+      "complexity": "low",
+      "riskFlags": [],
+      "acceptanceCriteria": [
+        "All tasks display in a clear, readable list format",
+        "Empty state shows helpful message for new users",
+        "List is responsive on mobile and desktop devices",
+        "Task information is clearly structured and scannable"
+      ],
+      "edgeCasesToHandle": [
+        "Large number of tasks (100+) performance",
+        "Very long task titles wrap appropriately",
+        "Loading states during data retrieval"
+      ],
+      "cycle": 1,
+      "cycleName": "Foundation",
+      "order": 4
+    },
+    {
+      "id": "T005",
+      "title": "Add task editing and deletion capabilities",
+      "description": "Implement the ability to modify existing tasks and remove tasks that are no longer needed. Users need to be able to update task information as requirements change and clean up completed or canceled items. Includes confirmation dialogs to prevent accidental data loss.",
+      "featureId": "F001",
+      "featureName": "Task Creation and Management",
+      "featureContext": "Essential CRUD operations for managing task lifecycle",
+      "subComponent": "Task Management Actions",
+      "componentType": "logic",
+      "dependencies": [
+        "T002",
+        "T003",
+        "T004"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T008",
+        "T011"
+      ],
+      "estimatedEffort": "medium",
+      "complexity": "medium",
+      "riskFlags": [
+        "Accidental data loss"
+      ],
+      "acceptanceCriteria": [
+        "User can edit task title and description inline or via modal",
+        "Task changes save immediately and persist",
+        "Deletion requires confirmation to prevent accidents",
+        "Edit and delete actions are easily accessible from task list"
+      ],
+      "edgeCasesToHandle": [
+        "Concurrent edits from multiple browser tabs",
+        "Deletion confirmation dialog prevents accidental loss",
+        "Edit mode cancellation restores original values"
+      ],
+      "cycle": 1,
+      "cycleName": "Foundation",
+      "order": 5
+    },
+    {
+      "id": "T006",
+      "title": "Create basic task completion toggle",
+      "description": "Add the ability to mark tasks as complete or incomplete with a simple toggle mechanism. This fundamental feature allows users to track their progress and provides immediate satisfaction when completing work. Completed tasks should be visually distinguished but remain accessible.",
+      "featureId": "F002",
+      "featureName": "Task Status and Priority Management",
+      "featureContext": "Core functionality for tracking task completion progress",
+      "subComponent": "Task Status Toggle",
+      "componentType": "logic",
+      "dependencies": [
+        "T004"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T007",
+        "T013"
+      ],
+      "estimatedEffort": "small",
+      "complexity": "low",
+      "riskFlags": [],
+      "acceptanceCriteria": [
+        "User can toggle task completion status with single click",
+        "Completed tasks are visually distinct from active tasks",
+        "Completion status persists across browser sessions",
+        "Toggle is accessible and clearly indicates current state"
+      ],
+      "edgeCasesToHandle": [
+        "Rapid toggling doesn't create inconsistent states",
+        "Completed tasks remain editable if needed",
+        "Visual feedback confirms status change"
+      ],
+      "cycle": 1,
+      "cycleName": "Foundation",
+      "order": 6
+    },
+    {
+      "id": "T007",
+      "title": "Implement task priority levels with visual indicators",
+      "description": "Add priority setting (High, Medium, Low) to tasks with clear visual differentiation using colors, icons, or badges. This helps users focus on what matters most and provides at-a-glance understanding of task importance. Priority should be settable during creation and editable afterward.",
+      "featureId": "F002",
+      "featureName": "Task Status and Priority Management",
+      "featureContext": "Helps users focus on most important tasks first",
+      "subComponent": "Priority Management",
+      "componentType": "ui",
+      "dependencies": [
+        "T002",
+        "T004",
+        "T006"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T008",
+        "T014"
+      ],
+      "estimatedEffort": "medium",
+      "complexity": "low",
+      "riskFlags": [],
+      "acceptanceCriteria": [
+        "Tasks can be assigned High, Medium, or Low priority",
+        "Priority levels have distinct visual indicators",
+        "Priority can be set during task creation and changed later",
+        "Task list can be sorted by priority level"
+      ],
+      "edgeCasesToHandle": [
+        "Default priority for new tasks",
+        "Color accessibility for colorblind users",
+        "Priority indicators work on small mobile screens"
+      ],
+      "cycle": 2,
+      "cycleName": "Core Features",
+      "order": 1
+    },
+    {
+      "id": "T008",
+      "title": "Add task status workflow (To Do, In Progress, Complete)",
+      "description": "Expand beyond simple completion to include an 'In Progress' status, creating a three-stage workflow that better reflects how people actually work on tasks. This provides more nuanced progress tracking and helps users understand their current workload distribution.",
+      "featureId": "F002",
+      "featureName": "Task Status and Priority Management",
+      "featureContext": "More detailed progress tracking than simple complete/incomplete",
+      "subComponent": "Status Workflow",
+      "componentType": "logic",
+      "dependencies": [
+        "T003",
+        "T005",
+        "T007"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T014",
+        "T015"
+      ],
+      "estimatedEffort": "medium",
+      "complexity": "medium",
+      "riskFlags": [
+        "State transition complexity"
+      ],
+      "acceptanceCriteria": [
+        "Tasks can be moved between To Do, In Progress, and Complete states",
+        "Status changes are intuitive and accessible from task list",
+        "Each status has clear visual representation",
+        "Status transitions are logged for progress tracking"
+      ],
+      "edgeCasesToHandle": [
+        "Direct transitions between any states allowed",
+        "Status change confirmation for completed tasks",
+        "Visual feedback during status transitions"
+      ],
+      "cycle": 2,
+      "cycleName": "Core Features",
+      "order": 2
+    },
+    {
+      "id": "T009",
+      "title": "Create due date picker and storage",
+      "description": "Add due date functionality with an intuitive date picker interface that allows users to assign deadlines to their tasks. This component needs to handle date validation, timezone considerations, and provide a user-friendly way to set and modify deadlines.",
+      "featureId": "F003",
+      "featureName": "Due Date Management",
+      "featureContext": "Essential for deadline tracking and time management",
+      "subComponent": "Due Date Picker",
+      "componentType": "ui",
+      "dependencies": [
+        "T002"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T010",
+        "T011"
+      ],
+      "estimatedEffort": "medium",
+      "complexity": "medium",
+      "riskFlags": [
+        "Timezone complexity",
+        "Date parsing edge cases"
+      ],
+      "acceptanceCriteria": [
+        "User can set due dates during task creation and editing",
+        "Date picker is accessible and mobile-friendly",
+        "Due dates are stored and retrieved accurately",
+        "Users can clear/remove due dates from tasks"
+      ],
+      "edgeCasesToHandle": [
+        "Past dates are allowed but flagged",
+        "Invalid date inputs are handled gracefully",
+        "Timezone changes don't affect due date accuracy"
+      ],
+      "cycle": 2,
+      "cycleName": "Core Features",
+      "order": 3
+    },
+    {
+      "id": "T010",
+      "title": "Implement due date visual indicators and overdue detection",
+      "description": "Create visual systems to highlight tasks approaching their due dates and clearly mark overdue items. This includes color coding, icons, and sorting mechanisms that help users quickly identify time-sensitive tasks without having to mentally calculate days remaining.",
+      "featureId": "F003",
+      "featureName": "Due Date Management",
+      "featureContext": "Helps users stay on top of deadlines with visual cues",
+      "subComponent": "Due Date Indicators",
+      "componentType": "ui",
+      "dependencies": [
+        "T009"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T014"
+      ],
+      "estimatedEffort": "medium",
+      "complexity": "medium",
+      "riskFlags": [
+        "Date calculation edge cases"
+      ],
+      "acceptanceCriteria": [
+        "Overdue tasks are prominently highlighted in red",
+        "Tasks due today are visually distinct",
+        "Tasks due within 3 days show warning indicators",
+        "Due date sorting works correctly with visual indicators"
+      ],
+      "edgeCasesToHandle": [
+        "Midnight date transitions update indicators correctly",
+        "Completed tasks don't show overdue warnings",
+        "Multiple time zones handled consistently"
+      ],
+      "cycle": 2,
+      "cycleName": "Core Features",
+      "order": 4
+    },
+    {
+      "id": "T011",
+      "title": "Build due date management in task editing",
+      "description": "Integrate due date modification capabilities into the existing task editing workflow. Users need to be able to easily adjust deadlines as requirements change, and the interface should make it clear when due dates are set, changed, or removed from tasks.",
+      "featureId": "F003",
+      "featureName": "Due Date Management",
+      "featureContext": "Allows users to adjust deadlines as requirements change",
+      "subComponent": "Due Date Editing",
+      "componentType": "logic",
+      "dependencies": [
+        "T005",
+        "T009"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T015"
+      ],
+      "estimatedEffort": "small",
+      "complexity": "low",
+      "riskFlags": [],
+      "acceptanceCriteria": [
+        "Due dates can be modified from task edit interface",
+        "Date changes are saved immediately",
+        "Users can remove due dates from tasks",
+        "Edit interface shows current due date clearly"
+      ],
+      "edgeCasesToHandle": [
+        "Changing due dates on completed tasks",
+        "Setting due dates in the past shows appropriate warnings",
+        "Date picker initialization with existing due dates"
+      ],
+      "cycle": 2,
+      "cycleName": "Core Features",
+      "order": 5
+    },
+    {
+      "id": "T012",
+      "title": "Create task overview dashboard with status counts",
+      "description": "Build a summary view that shows users their task distribution across statuses and priorities. This dashboard helps users understand their workload at a glance and provides motivation through progress visualization. Include counts for completed, in-progress, and overdue tasks.",
+      "featureId": "F002",
+      "featureName": "Task Status and Priority Management",
+      "featureContext": "Helps users understand their overall progress and workload",
+      "subComponent": "Dashboard Overview",
+      "componentType": "ui",
+      "dependencies": [
+        "T008",
+        "T010"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T013"
+      ],
+      "estimatedEffort": "medium",
+      "complexity": "low",
+      "riskFlags": [],
+      "acceptanceCriteria": [
+        "Dashboard shows counts for each task status",
+        "Priority distribution is visualized clearly",
+        "Overdue task count is prominently displayed",
+        "Summary updates in real-time as tasks change"
+      ],
+      "edgeCasesToHandle": [
+        "Zero tasks in categories display appropriately",
+        "Large numbers of tasks are formatted readably",
+        "Dashboard is responsive on mobile devices"
+      ],
+      "cycle": 2,
+      "cycleName": "Core Features",
+      "order": 6
+    },
+    {
+      "id": "T013",
+      "title": "Implement basic task search functionality",
+      "description": "Add search capability that allows users to find tasks by title and description text. This becomes essential as task lists grow larger and users need to quickly locate specific items. Search should be fast, intuitive, and provide relevant results with simple text matching.",
+      "featureId": "F004",
+      "featureName": "Task Search and Filtering",
+      "featureContext": "Essential for finding specific tasks as lists grow larger",
+      "subComponent": "Search Interface",
+      "componentType": "logic",
+      "dependencies": [
+        "T006",
+        "T012"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T014"
+      ],
+      "estimatedEffort": "medium",
+      "complexity": "medium",
+      "riskFlags": [
+        "Search performance with large datasets"
+      ],
+      "acceptanceCriteria": [
+        "Users can search tasks by title and description text",
+        "Search results update as user types",
+        "Search is case-insensitive and handles partial matches",
+        "Clear search button resets to full task list"
+      ],
+      "edgeCasesToHandle": [
+        "Empty search queries show all tasks",
+        "No results found state is handled gracefully",
+        "Search performance remains fast with 1000+ tasks"
+      ],
+      "cycle": 3,
+      "cycleName": "Enhancement",
+      "order": 1
+    },
+    {
+      "id": "T014",
+      "title": "Add filtering by status, priority, and due date",
+      "description": "Create filtering controls that allow users to narrow their task view by status (To Do, In Progress, Complete), priority level, and due date ranges. This helps users focus on specific subsets of their work and is especially valuable for review sessions and planning.",
+      "featureId": "F004",
+      "featureName": "Task Search and Filtering",
+      "featureContext": "Allows users to focus on specific subsets of their tasks",
+      "subComponent": "Filter Controls",
+      "componentType": "ui",
+      "dependencies": [
+        "T007",
+        "T008",
+        "T010",
+        "T013"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T016"
+      ],
+      "estimatedEffort": "large",
+      "complexity": "medium",
+      "riskFlags": [
+        "Filter combination complexity"
+      ],
+      "acceptanceCriteria": [
+        "Users can filter by single or multiple statuses",
+        "Priority filters work independently or in combination",
+        "Due date range filtering includes presets (Today, This Week, Overdue)",
+        "Multiple filters can be combined and cleared easily"
+      ],
+      "edgeCasesToHandle": [
+        "Filter combinations that return no results",
+        "Filter state persists during session",
+        "Mobile-friendly filter interface design"
+      ],
+      "cycle": 3,
+      "cycleName": "Enhancement",
+      "order": 2
+    },
+    {
+      "id": "T015",
+      "title": "Create task sorting and organization options",
+      "description": "Add sorting capabilities for task lists including by due date, priority, creation date, and alphabetical order. This gives users control over how they view their tasks and supports different work styles and preferences for task organization and review.",
+      "featureId": "F004",
+      "featureName": "Task Search and Filtering",
+      "featureContext": "Gives users control over task organization and review workflows",
+      "subComponent": "Sorting Controls",
+      "componentType": "logic",
+      "dependencies": [
+        "T008",
+        "T011"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T017"
+      ],
+      "estimatedEffort": "medium",
+      "complexity": "low",
+      "riskFlags": [],
+      "acceptanceCriteria": [
+        "Tasks can be sorted by due date (ascending/descending)",
+        "Priority sorting follows High > Medium > Low hierarchy",
+        "Alphabetical sorting works for task titles",
+        "Sort preference is remembered during session"
+      ],
+      "edgeCasesToHandle": [
+        "Tasks without due dates are handled in date sorting",
+        "Secondary sort criteria for tied values",
+        "Sort performance with large task lists"
+      ],
+      "cycle": 3,
+      "cycleName": "Enhancement",
+      "order": 3
+    },
+    {
+      "id": "T016",
+      "title": "Implement simple category/tag system",
+      "description": "Add the ability to create and assign categories or tags to tasks for organizational purposes. This lightweight system allows users to group related tasks (Work, Personal, Shopping) without complex project management overhead. Categories should be user-defined and flexible.",
+      "featureId": "F005",
+      "featureName": "Simple Task Organization",
+      "featureContext": "Helps users organize tasks into logical groups without complexity",
+      "subComponent": "Category Management",
+      "componentType": "logic",
+      "dependencies": [
+        "T014"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T017",
+        "T018"
+      ],
+      "estimatedEffort": "large",
+      "complexity": "medium",
+      "riskFlags": [
+        "Category data model complexity"
+      ],
+      "acceptanceCriteria": [
+        "Users can create custom categories with names and colors",
+        "Tasks can be assigned to one or multiple categories",
+        "Categories can be edited, renamed, and deleted",
+        "Category assignment works in task creation and editing"
+      ],
+      "edgeCasesToHandle": [
+        "Deleting categories with assigned tasks",
+        "Maximum number of categories per task",
+        "Category name validation and uniqueness"
+      ],
+      "cycle": 3,
+      "cycleName": "Enhancement",
+      "order": 4
+    },
+    {
+      "id": "T017",
+      "title": "Add category-based filtering and organization views",
+      "description": "Integrate the category system with filtering capabilities and create category-focused views that allow users to see tasks grouped by their organizational tags. This makes the categorization system practical and valuable for daily task management workflows.",
+      "featureId": "F005",
+      "featureName": "Simple Task Organization",
+      "featureContext": "Makes categorization practical for daily task management",
+      "subComponent": "Category Views",
+      "componentType": "ui",
+      "dependencies": [
+        "T015",
+        "T016"
+      ],
+      "blockedBy": [],
+      "unblocks": [],
+      "estimatedEffort": "medium",
+      "complexity": "medium",
+      "riskFlags": [],
+      "acceptanceCriteria": [
+        "Tasks can be filtered by category selection",
+        "Category-grouped view shows tasks organized by tags",
+        "Users can quickly switch between category views",
+        "Uncategorized tasks are handled appropriately"
+      ],
+      "edgeCasesToHandle": [
+        "Tasks with multiple categories appear in relevant views",
+        "Empty categories are handled in group views",
+        "Category view performance with many categories"
+      ],
+      "cycle": 3,
+      "cycleName": "Enhancement",
+      "order": 5
+    },
+    {
+      "id": "T018",
+      "title": "Build category management interface",
+      "description": "Create a dedicated interface for managing categories including creation, editing, color assignment, and deletion. This gives users control over their organizational system and allows them to evolve their categorization approach as their needs change over time.",
+      "featureId": "F005",
+      "featureName": "Simple Task Organization",
+      "featureContext": "Gives users control over their organizational system",
+      "subComponent": "Category Settings",
+      "componentType": "ui",
+      "dependencies": [
+        "T016"
+      ],
+      "blockedBy": [],
+      "unblocks": [],
+      "estimatedEffort": "medium",
+      "complexity": "low",
+      "riskFlags": [],
+      "acceptanceCriteria": [
+        "Users can create new categories with custom names",
+        "Category colors can be selected from predefined palette",
+        "Categories can be renamed and deleted with confirmation",
+        "Category list shows usage count for each category"
+      ],
+      "edgeCasesToHandle": [
+        "Duplicate category name prevention",
+        "Deleting categories reassigns or handles orphaned tasks",
+        "Category limit enforcement if needed"
+      ],
+      "cycle": 3,
+      "cycleName": "Enhancement",
+      "order": 6
+    },
+    {
+      "id": "T019",
+      "title": "Implement cross-device data synchronization",
+      "description": "Create a cloud-based sync system that keeps user tasks and preferences synchronized across all their devices. This ensures users can seamlessly switch between phone, tablet, and computer while maintaining access to their complete task list and recent changes.",
+      "featureId": "F006",
+      "featureName": "Data Persistence and Sync",
+      "featureContext": "Essential for multi-device usage and data reliability",
+      "subComponent": "Cloud Sync",
+      "componentType": "integration",
+      "dependencies": [],
+      "blockedBy": [],
+      "unblocks": [
+        "T020",
+        "T021"
+      ],
+      "estimatedEffort": "large",
+      "complexity": "high",
+      "riskFlags": [
+        "Sync conflicts",
+        "Network reliability",
+        "Data security"
+      ],
+      "acceptanceCriteria": [
+        "Task changes sync automatically across devices within 30 seconds",
+        "Offline changes are synced when connection is restored",
+        "Sync conflicts are resolved intelligently or with user input",
+        "User data is encrypted during transmission and storage"
+      ],
+      "edgeCasesToHandle": [
+        "Concurrent edits on multiple devices",
+        "Large sync payloads don't block the interface",
+        "Sync failures are communicated clearly to users"
+      ],
+      "cycle": 4,
+      "cycleName": "Launch Prep",
+      "order": 1
+    },
+    {
+      "id": "T020",
+      "title": "Add user authentication and account management",
+      "description": "Implement secure user registration and login system to support cloud sync functionality. This includes account creation, secure password handling, and basic profile management. Keep the system simple while ensuring security best practices for user data protection.",
+      "featureId": "F006",
+      "featureName": "Data Persistence and Sync",
+      "featureContext": "Required for secure cloud sync and multi-device access",
+      "subComponent": "Authentication System",
+      "componentType": "integration",
+      "dependencies": [
+        "T019"
+      ],
+      "blockedBy": [],
+      "unblocks": [
+        "T021"
+      ],
+      "estimatedEffort": "large",
+      "complexity": "high",
+      "riskFlags": [
+        "Security vulnerabilities",
+        "Password management complexity"
+      ],
+      "acceptanceCriteria": [
+        "Users can create accounts with email and secure password",
+        "Login session persists appropriately across browser sessions",
+        "Password reset functionality works reliably",
+        "Account security follows industry best practices"
+      ],
+      "edgeCasesToHandle": [
+        "Duplicate email registration attempts",
+        "Session expiration handling during active use",
+        "Account recovery when users forget credentials"
+      ],
+      "cycle": 4,
+      "cycleName": "Launch Prep",
+      "order": 2
+    },
+    {
+      "id": "T021",
+      "title": "Create offline mode with sync queue",
+      "description": "Implement offline functionality that allows users to continue working with tasks when internet connection is unavailable. Changes made offline are queued and automatically synchronized when connection is restored, ensuring no data loss during connectivity issues.",
+      "featureId": "F006",
+      "featureName": "Data Persistence and Sync",
+      "featureContext": "Ensures app usability during connectivity issues",
+      "subComponent": "Offline Support",
+      "componentType": "logic",
+      "dependencies": [
+        "T019",
+        "T020"
+      ],
+      "blockedBy": [],
+      "unblocks": [],
+      "estimatedEffort": "large",
+      "complexity": "high",
+      "riskFlags": [
+        "Sync queue complexity",
+        "Conflict resolution"
+      ],
+      "acceptanceCriteria": [
+        "All task operations work without internet connection",
+        "Offline changes are queued and sync when connection returns",
+        "Users are notified of offline status and pending sync",
+        "Sync queue handles operations in correct chronological order"
+      ],
+      "edgeCasesToHandle": [
+        "Extended offline periods with many changes",
+        "Partial sync failures and retry logic",
+        "Storage limits for offline change queue"
+      ],
+      "cycle": 4,
+      "cycleName": "Launch Prep",
+      "order": 3
+    },
+    {
+      "id": "T022",
+      "title": "Perform comprehensive testing and optimization",
+      "description": "Conduct thorough testing of all features, edge cases, and user workflows to ensure a polished launch experience. This includes performance testing, accessibility validation, cross-browser compatibility, and user experience refinements based on testing feedback.",
+      "featureId": "F006",
+      "featureName": "Data Persistence and Sync",
+      "featureContext": "Ensures reliable, polished experience for launch users",
+      "subComponent": "Quality Assurance",
+      "componentType": "integration",
+      "dependencies": [
+        "T019",
+        "T020",
+        "T021"
+      ],
+      "blockedBy": [],
+      "unblocks": [],
+      "estimatedEffort": "medium",
+      "complexity": "medium",
+      "riskFlags": [
+        "Hidden edge cases",
+        "Performance bottlenecks"
+      ],
+      "acceptanceCriteria": [
+        "All major user workflows tested and working reliably",
+        "Performance is acceptable with realistic data loads",
+        "Accessibility standards met for inclusive design",
+        "Cross-browser compatibility verified for target browsers"
+      ],
+      "edgeCasesToHandle": [
+        "Edge cases discovered during testing are resolved",
+        "Performance bottlenecks are identified and optimized",
+        "User experience issues are polished before launch"
+      ],
+      "cycle": 4,
+      "cycleName": "Launch Prep",
+      "order": 4
+    }
+  ],
+  "cycles": [
+    {
+      "number": 1,
+      "name": "Foundation",
+      "description": "Core infrastructure and basic task management",
+      "tasks": [
+        "T001",
+        "T002",
+        "T003",
+        "T004",
+        "T005",
+        "T006"
+      ],
+      "totalEffort": "large"
+    },
+    {
+      "number": 2,
+      "name": "Core Features",
+      "description": "Status management, priorities, and due dates",
+      "tasks": [
+        "T007",
+        "T008",
+        "T009",
+        "T010",
+        "T011",
+        "T012"
+      ],
+      "totalEffort": "large"
+    },
+    {
+      "number": 3,
+      "name": "Enhancement",
+      "description": "Search, filtering, and organization features",
+      "tasks": [
+        "T013",
+        "T014",
+        "T015",
+        "T016",
+        "T017",
+        "T018"
+      ],
+      "totalEffort": "medium"
+    },
+    {
+      "number": 4,
+      "name": "Launch Prep",
+      "description": "Cross-device sync and final polish",
+      "tasks": [
+        "T019",
+        "T020",
+        "T021",
+        "T022"
+      ],
+      "totalEffort": "medium"
+    }
+  ]
+}
